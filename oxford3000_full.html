@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมฝึกภาษาอังกฤษ Oxford 3000</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .mode-btn {
+            padding: 15px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .mode-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .study-area {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 300px;
+            display: none;
+        }
+
+        .study-area.active {
+            display: block;
+        }
+
+        .word-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .word-display {
+            font-size: 3rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .word-info {
+            font-size: 1.1rem;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .word-type {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 10px 5px;
+        }
+
+        .word-level {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 10px 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .option-btn.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .option-btn.wrong {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .input-area {
+            margin: 20px 0;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .word-list {
+            max-height: 400px;
+            overflow-y: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .word-list-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .word-list-item:hover {
+            background: #f8f9fa;
+        }
+
+        .word-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .word-list-word {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .word-list-details {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 โปรแกรมฝึกภาษาอังกฤษ</h1>
+            <p>Oxford 3000 คำศัพท์สำคัญ</p>
+        </div>
+
+        <div class="content">
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-title">🎯 กรองตามระดับ:</div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByLevel('ALL')">ทั้งหมด</button>
+                    <button class="filter-btn" onclick="filterByLevel('A1')">A1 (เริ่มต้น)</button>
+                    <button class="filter-btn" onclick="filterByLevel('A2')">A2 (พื้นฐาน)</button>
+                    <button class="filter-btn" onclick="filterByLevel('B1')">B1 (ปานกลาง)</button>
+                    <button class="filter-btn" onclick="filterByLevel('B2')">B2 (สูง)</button>
+                </div>
+            </div>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="switchMode('flashcard')">บัตรคำศัพท์</button>
+                <button class="mode-btn" onclick="switchMode('quiz')">ทดสอบ</button>
+                <button class="mode-btn" onclick="switchMode('spelling')">ฝึกสะกด</button>
+                <button class="mode-btn" onclick="switchMode('list')">รายการคำศัพท์</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">คำที่เรียน</div>
+                    <div class="stat-value" id="learnedCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">ถูกต้อง</div>
+                    <div class="stat-value" id="correctCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">คะแนนรวม</div>
+                    <div class="stat-value" id="totalScore">0%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">คำในชุดนี้</div>
+                    <div class="stat-value" id="totalWords">0</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <!-- Flashcard Mode -->
+            <div class="study-area active" id="flashcardMode">
+                <div class="word-card">
+                    <div class="word-display" id="flashcardWord">Loading...</div>
+                    <div>
+                        <span class="word-type" id="flashcardType">-</span>
+                        <span class="word-level" id="flashcardLevel">-</span>
+                    </div>
+                    <div class="word-info" id="flashcardIndex"></div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="previousWord()">← ก่อนหน้า</button>
+                    <button class="btn btn-primary" onclick="nextWord()">ถัดไป →</button>
+                    <button class="btn btn-secondary" onclick="randomFlashcard()">🎲 สุ่ม</button>
+                </div>
+            </div>
+
+            <!-- Quiz Mode -->
+            <div class="study-area" id="quizMode">
+                <div class="word-card">
+                    <div class="word-display" id="quizWord">Loading...</div>
+                    <div>
+                        <span class="word-level" id="quizLevel">-</span>
+                    </div>
+                    <p style="margin: 20px 0; font-size: 1.1rem;">คำนี้เป็นชนิดไหน?</p>
+                </div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="feedback" id="quizFeedback"></div>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="nextQuiz()">คำถามถัดไป →</button>
+                </div>
+            </div>
+
+            <!-- Spelling Mode -->
+            <div class="study-area" id="spellingMode">
+                <div class="word-card">
+                    <div style="font-size: 1.2rem; color: #666; margin-bottom: 10px;">พิมพ์คำศัพท์ให้ถูกต้อง:</div>
+                    <div>
+                        <span class="word-type" id="spellingType">-</span>
+                        <span class="word-level" id="spellingLevel">-</span>
+                    </div>
+                </div>
+                <div class="input-area">
+                    <input type="text" class="input-field" id="spellingInput" placeholder="พิมพ์คำศัพท์ที่นี่..." onkeypress="checkSpellingOnEnter(event)">
+                </div>
+                <div class="feedback" id="spellingFeedback"></div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="showHint()">💡 คำใบ้</button>
+                    <button class="btn btn-primary" onclick="checkSpelling()">ตรวจสอบ</button>
+                    <button class="btn btn-primary" onclick="nextSpelling()">ข้ามไป →</button>
+                </div>
+            </div>
+
+            <!-- Word List Mode -->
+            <div class="study-area" id="listMode">
+                <input type="text" class="search-box" id="searchBox" placeholder="🔍 ค้นหาคำศัพท์..." onkeyup="searchWords()">
+                <div class="word-list" id="wordListContainer">
+                    <div class="loading">กำลังโหลดข้อมูล...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load vocabulary data -->
+    <script src="vocabulary_data.js"></script>
+    
+    <script>
+        let filteredVocabulary = [];
+        let currentIndex = 0;
+        let stats = {
+            learned: new Set(),
+            correct: 0,
+            total: 0
+        };
+        let currentMode = 'flashcard';
+        let currentLevel = 'ALL';
+        let currentQuizAnswer = null;
+
+        // Initialize
+        function init() {
+            filteredVocabulary = [...vocabulary];
+            updateTotalWords();
+            showFlashcard();
+            console.log(`Loaded ${vocabulary.length} words`);
+        }
+
+        function updateTotalWords() {
+            document.getElementById('totalWords').textContent = filteredVocabulary.length;
+        }
+
+        function filterByLevel(level) {
+            currentLevel = level;
+            currentIndex = 0;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter vocabulary
+            if (level === 'ALL') {
+                filteredVocabulary = [...vocabulary];
+            } else {
+                filteredVocabulary = vocabulary.filter(word => word.level === level);
+            }
+            
+            updateTotalWords();
+            
+            // Refresh current mode
+            if (currentMode === 'flashcard') showFlashcard();
+            else if (currentMode === 'quiz') nextQuiz();
+            else if (currentMode === 'spelling') nextSpelling();
+            else if (currentMode === 'list') displayWordList();
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.study-area').forEach(area => area.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(mode + 'Mode').classList.add('active');
+            
+            if (mode === 'flashcard') showFlashcard();
+            else if (mode === 'quiz') nextQuiz();
+            else if (mode === 'spelling') nextSpelling();
+            else if (mode === 'list') displayWordList();
+        }
+
+        function showFlashcard() {
+            if (filteredVocabulary.length === 0) return;
+            
+            const word = filteredVocabulary[currentIndex];
+            document.getElementById('flashcardWord').textContent = word.word;
+            document.getElementById('flashcardType').textContent = word.type;
+            document.getElementById('flashcardLevel').textContent = word.level;
+            document.getElementById('flashcardIndex').textContent = `คำที่ ${currentIndex + 1} จาก ${filteredVocabulary.length}`;
+        }
+
+        function nextWord() {
+            if (filteredVocabulary.length === 0) return;
+            currentIndex = (currentIndex + 1) % filteredVocabulary.length;
+            stats.learned.add(filteredVocabulary[currentIndex].word);
+            updateStats();
+            showFlashcard();
+        }
+
+        function previousWord() {
+            if (filteredVocabulary.length === 0) return;
+            currentIndex = (currentIndex - 1 + filteredVocabulary.length) % filteredVocabulary.length;
+            showFlashcard();
+        }
+
+        function randomFlashcard() {
+            if (filteredVocabulary.length === 0) return;
+            currentIndex = Math.floor(Math.random() * filteredVocabulary.length);
+            stats.learned.add(filteredVocabulary[currentIndex].word);
+            updateStats();
+            showFlashcard();
+        }
+
+        function nextQuiz() {
+            if (filteredVocabulary.length === 0) return;
+            
+            currentIndex = Math.floor(Math.random() * filteredVocabulary.length);
+            const word = filteredVocabulary[currentIndex];
+            currentQuizAnswer = word.type;
+            
+            document.getElementById('quizWord').textContent = word.word;
+            document.getElementById('quizLevel').textContent = word.level;
+            document.getElementById('quizFeedback').className = 'feedback';
+            
+            // Generate unique word types for options
+            const allTypes = [...new Set(vocabulary.map(w => w.type))];
+            const options = [word.type];
+            
+            while (options.length < 4 && allTypes.length >= 4) {
+                const randomType = allTypes[Math.floor(Math.random() * allTypes.length)];
+                if (!options.includes(randomType)) {
+                    options.push(randomType);
+                }
+            }
+            
+            // Shuffle options
+            options.sort(() => Math.random() - 0.5);
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkQuizAnswer(option, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selected, btn) {
+            const feedback = document.getElementById('quizFeedback');
+            const allBtns = document.querySelectorAll('.option-btn');
+            
+            allBtns.forEach(b => b.style.pointerEvents = 'none');
+            
+            if (selected === currentQuizAnswer) {
+                btn.classList.add('correct');
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ ถูกต้อง! เก่งมาก';
+                stats.correct++;
+                stats.total++;
+            } else {
+                btn.classList.add('wrong');
+                feedback.className = 'feedback wrong';
+                feedback.textContent = `✗ ไม่ถูกต้อง คำตอบที่ถูกคือ: ${currentQuizAnswer}`;
+                stats.total++;
+                
+                allBtns.forEach(b => {
+                    if (b.textContent === currentQuizAnswer) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+            
+            updateStats();
+            
+            setTimeout(() => {
+                allBtns.forEach(b => {
+                    b.style.pointerEvents = 'auto';
+                    b.className = 'option-btn';
+                });
+            }, 1500);
+        }
+
+        function nextSpelling() {
+            if (filteredVocabulary.length === 0) return;
+            
+            currentIndex = Math.floor(Math.random() * filteredVocabulary.length);
+            const word = filteredVocabulary[currentIndex];
+            
+            document.getElementById('spellingType').textContent = word.type;
+            document.getElementById('spellingLevel').textContent = word.level;
+            document.getElementById('spellingInput').value = '';
+            document.getElementById('spellingFeedback').className = 'feedback';
+        }
+
+        function checkSpelling() {
+            if (filteredVocabulary.length === 0) return;
+            
+            const input = document.getElementById('spellingInput').value.trim().toLowerCase();
+            const correctWord = filteredVocabulary[currentIndex].word.toLowerCase();
+            const feedback = document.getElementById('spellingFeedback');
+            
+            if (input === correctWord) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = `✓ ถูกต้อง! คำตอบคือ "${filteredVocabulary[currentIndex].word}"`;
+                stats.correct++;
+                stats.total++;
+            } else {
+                feedback.className = 'feedback wrong';
+                feedback.textContent = `✗ ไม่ถูกต้อง คำตอบที่ถูกคือ "${filteredVocabulary[currentIndex].word}"`;
+                stats.total++;
+            }
+            
+            updateStats();
+        }
+
+        function checkSpellingOnEnter(event) {
+            if (event.key === 'Enter') {
+                checkSpelling();
+            }
+        }
+
+        function showHint() {
+            if (filteredVocabulary.length === 0) return;
+            
+            const word = filteredVocabulary[currentIndex].word;
+            const hint = word[0] + '_'.repeat(word.length - 1);
+            alert(`คำใบ้:\n• คำนี้มี ${word.length} ตัวอักษร\n• เริ่มต้นด้วย "${word[0].toUpperCase()}"\n• รูปแบบ: ${hint.toUpperCase()}`);
+        }
+
+        function displayWordList() {
+            const container = document.getElementById('wordListContainer');
+            container.innerHTML = '';
+            
+            const wordsToDisplay = document.getElementById('searchBox').value 
+                ? filteredVocabulary.filter(w => {
+                    const search = document.getElementById('searchBox').value.toLowerCase();
+                    return w.word.toLowerCase().includes(search) || 
+                           w.type.toLowerCase().includes(search);
+                  })
+                : filteredVocabulary;
+            
+            wordsToDisplay.forEach((word, index) => {
+                const item = document.createElement('div');
+                item.className = 'word-list-item';
+                item.innerHTML = `
+                    <div>
+                        <div class="word-list-word">${word.word}</div>
+                        <div class="word-list-details">${word.type}</div>
+                    </div>
+                    <div>
+                        <span class="word-level">${word.level}</span>
+                    </div>
+                `;
+                item.onclick = () => {
+                    currentIndex = filteredVocabulary.indexOf(word);
+                    switchMode('flashcard');
+                    showFlashcard();
+                };
+                container.appendChild(item);
+            });
+        }
+
+        function searchWords() {
+            displayWordList();
+        }
+
+        function updateStats() {
+            document.getElementById('learnedCount').textContent = stats.learned.size;
+            document.getElementById('correctCount').textContent = stats.correct;
+            document.getElementById('totalScore').textContent = stats.total > 0 ? 
+                Math.round((stats.correct / stats.total) * 100) + '%' : '0%';
+            
+            const progress = (stats.learned.size / filteredVocabulary.length) * 100;
+            document.getElementById('progressFill').style.width = Math.min(progress, 100) + '%';
+        }
+
+        // Initialize when page loads
+        window.onload = init;
+    </script>
+</body>
+</html>
